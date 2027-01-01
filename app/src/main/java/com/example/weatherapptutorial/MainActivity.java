@@ -47,6 +47,7 @@ public final class MainActivity extends AppCompatActivity {
         views.city.setOnClickListener(v -> startActivity(new Intent(this, CityActivity.class)));
         views.openDiary.setOnClickListener(v -> startActivity(new Intent(this, DiaryActivity.class)
                 .putExtra(DiaryActivity.FEELS_LIKE, todayFeelsLike())));
+        views.openTrip.setOnClickListener(v -> startActivity(new Intent(this, TripActivity.class)));
         views.unit.setOnClickListener(v -> {
             settings.setFahrenheit(!settings.fahrenheit());
             showUnit();

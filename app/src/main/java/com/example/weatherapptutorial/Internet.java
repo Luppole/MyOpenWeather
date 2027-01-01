@@ -55,10 +55,20 @@ final class Internet {
         });
     }
 
+    /** The weather for a week from today. */
     static String forecast(City city) throws IOException {
+        return forecast(city, "&forecast_days=7");
+    }
+
+    private static String forecast(City city, String days) throws IOException {
         // Three digits are about a hundred meters, which is closer than the forecast itself.
-        return source.get(String.format(Locale.ROOT, "%s?latitude=%.3f&longitude=%.3f%s",
-                FORECAST, city.latitude(), city.longitude(), Forecast.FIELDS));
+        return source.get(String.format(Locale.ROOT, "%s?latitude=%.3f&longitude=%.3f%s%s",
+                FORECAST, city.latitude(), city.longitude(), Forecast.FIELDS, days));
+    }
+
+    /** The weather for the days of a trip. */
+    static String trip(Trip trip) throws IOException {
+        return forecast(trip.city(), "&start_date=" + trip.from() + "&end_date=" + trip.to());
     }
 
     static List<City> search(String name) throws IOException, JSONException {

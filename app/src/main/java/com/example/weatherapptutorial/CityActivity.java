@@ -1,6 +1,7 @@
 package com.example.weatherapptutorial;
 
 import android.Manifest;
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.location.Address;
 import android.location.Geocoder;
@@ -26,11 +27,16 @@ import com.example.weatherapptutorial.databinding.ItemCityBinding;
 import com.example.weatherapptutorial.databinding.ItemHeadingBinding;
 import com.example.weatherapptutorial.databinding.ItemNoteBinding;
 
+import org.json.JSONException;
+
 import java.io.IOException;
 import java.util.List;
 
 /** Finds a city by its name or by where the phone is. */
 public final class CityActivity extends AppCompatActivity {
+    /** Asks for a city as the result, and leaves the city of the main screen as it is. */
+    static final String PICK = "pick";
+    static final String CITY = "city";
     private static final long PAUSE = 300;
 
     private final Handler later = new Handler(Looper.getMainLooper());
@@ -122,7 +128,15 @@ public final class CityActivity extends AppCompatActivity {
     }
 
     private void choose(City city) {
-        settings.choose(city);
+        if (getIntent().getBooleanExtra(PICK, false)) {
+            try {
+                setResult(RESULT_OK, new Intent().putExtra(CITY, city.toJson().toString()));
+            } catch (JSONException e) {
+                throw new IllegalStateException(e);
+            }
+        } else {
+            settings.choose(city);
+        }
         finish();
     }
 

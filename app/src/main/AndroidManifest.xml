@@ -25,6 +25,10 @@
             android:label="@string/cities"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".TripActivity"
+            android:label="@string/trip"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".DiaryActivity"
             android:label="@string/diary"
             android:windowSoftInputMode="adjustResize" />

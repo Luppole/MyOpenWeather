@@ -78,4 +78,55 @@
     <string name="delete_day">Delete %1$s</string>
     <string name="deleted">Deleted %1$s</string>
     <string name="undo">Undo</string>
+
+    <string name="trip">Pack for a trip</string>
+    <string name="trip_where">Where do you go?</string>
+    <string name="trip_when">When?</string>
+    <string name="trip_dates">%1$s to %2$s</string>
+    <string name="trip_weather">The weather there</string>
+    <string name="trip_loading">Looking at the weather there…</string>
+    <string name="trip_offline">No connection. This list uses the last forecast for the trip.</string>
+    <string name="trip_offline_empty">The list needs the forecast, and there is no connection to the weather service.</string>
+    <string name="retry">Try again</string>
+    <string name="packed">Packed: %1$d of %2$d</string>
+    <string name="all_packed">All packed</string>
+    <string name="unpack">Start over</string>
+    <string name="share">Share</string>
+    <string name="share_list">Share the list</string>
+    <string name="share_title">%1$s, %2$s to %3$s</string>
+    <string name="add_extra">Something else?</string>
+    <string name="add">Add</string>
+    <string name="pack_count">%1$d × %2$s</string>
+    <string name="pack_jacket">Jacket</string>
+    <string name="pack_sweaters">Sweater</string>
+    <string name="pack_long_sleeves">Long-sleeved shirt</string>
+    <string name="pack_t_shirts">T-shirt</string>
+    <string name="pack_trousers">Long trousers</string>
+    <string name="pack_shorts">Shorts</string>
+    <string name="pack_underwear">Underwear and socks</string>
+    <string name="pack_swimwear">Swimwear</string>
+    <string name="pack_toiletries">Toothbrush and toiletries</string>
+    <string name="pack_charger">Phone charger</string>
+    <string name="pack_documents">Passport or ID</string>
+    <string name="feels_on">It feels like %1$s on %2$s</string>
+    <string name="rain_on">Rain on %1$s</string>
+    <string name="rain_wind_on">Too windy for an umbrella, with rain on %1$s</string>
+    <string name="snow_on">Snow on %1$s</string>
+    <string name="sun_on">Strong sun on %1$s</string>
+    <plurals name="cold_days">
+        <item quantity="one">%d cold day</item>
+        <item quantity="other">%d cold days</item>
+    </plurals>
+    <plurals name="cool_days">
+        <item quantity="one">%d cool day</item>
+        <item quantity="other">%d cool days</item>
+    </plurals>
+    <plurals name="warm_days">
+        <item quantity="one">%d warm day</item>
+        <item quantity="other">%d warm days</item>
+    </plurals>
+    <plurals name="all_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
 </resources>

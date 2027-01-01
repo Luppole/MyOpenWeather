@@ -53,12 +53,17 @@ final class Outfit {
     static Advice choose(Forecast forecast) {
         LocalDateTime now = forecast.now().time();
         LocalDate date = now.getHour() < LATE ? now.toLocalDate() : now.toLocalDate().plusDays(1);
+        return on(forecast, date, now);
+    }
+
+    /** For the hours of a day that end after a time. Null when the forecast doesn't have them. */
+    static Advice on(Forecast forecast, LocalDate date, LocalDateTime after) {
         Forecast.Hour coldest = null, warmest = null, rain = null, snow = null, sun = null;
         double wind = 0;
         for (Forecast.Hour hour : forecast.hours()) {
             int clock = hour.time().getHour();
             boolean out = hour.time().toLocalDate().equals(date) && clock >= MORNING
-                    && clock <= NIGHT && hour.time().plusHours(1).isAfter(now);
+                    && clock <= NIGHT && hour.time().plusHours(1).isAfter(after);
             if (!out) continue;
             if (coldest == null || hour.feelsLike() < coldest.feelsLike()) coldest = hour;
             if (warmest == null || hour.feelsLike() > warmest.feelsLike()) warmest = hour;
