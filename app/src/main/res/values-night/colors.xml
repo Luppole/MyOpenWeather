@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent">#8CC4F7</color>
+    <color name="on_accent">#06223C</color>
+    <color name="chosen">#234766</color>
+    <color name="page">#11161C</color>
+    <color name="on_page">#E6EBF0</color>
+    <color name="on_page_soft">#A7B2BE</color>
+    <color name="field">#1F272F</color>
+</resources>

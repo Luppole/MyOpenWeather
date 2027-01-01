@@ -1,21 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Theme.WeatherApptutorial" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <!-- Primary brand color. -->
-        <item name="colorPrimary">@color/teal_700</item>
-        <item name="colorPrimaryVariant">@color/purple_700</item>
-        <item name="colorOnPrimary">@color/white</item>
-        <!-- Secondary brand color. -->
-        <item name="colorSecondary">@color/teal_200</item>
-        <item name="colorSecondaryVariant">@color/teal_700</item>
-        <item name="colorOnSecondary">@color/black</item>
-        <!-- Status bar color. -->
-        <item name="android:statusBarColor" tools:targetApi="l">?attr/colorPrimaryVariant</item>
-        <!-- Customize your theme here. -->
+    <style name="Theme.Weather" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorOnPrimary">@color/on_accent</item>
+        <item name="colorSecondaryContainer">@color/chosen</item>
+        <item name="colorOnSecondaryContainer">@color/on_page</item>
+        <item name="android:colorBackground">@color/page</item>
+        <item name="colorSurface">@color/page</item>
+        <item name="colorOnSurface">@color/on_page</item>
+        <item name="colorOnSurfaceVariant">@color/on_page_soft</item>
+        <item name="colorSurfaceContainerHigh">@color/field</item>
     </style>
-    <!-- Base application theme. -->
-    <style name="Base.Theme.WeatherApptutorial" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+
+    <style name="Sky" />
+    <style name="Sky.Heading">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">32dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:textColor">@color/on_sky</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:accessibilityHeading" tools:targetApi="28">true</item>
+    </style>
+    <style name="Sky.Text">
+        <item name="android:textColor">@color/on_sky</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+    <style name="Sky.Small">
+        <item name="android:textColor">@color/on_sky_soft</item>
+        <item name="android:textSize">14sp</item>
     </style>
 </resources>
