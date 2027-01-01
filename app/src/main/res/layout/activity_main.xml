@@ -1,143 +1,192 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/refresh"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@android:color/holo_blue_dark"
-    tools:context=".MainActivity">
+    android:background="@color/sky_clear">
 
-
-    <pl.droidsonroids.gif.GifImageView
-        android:id="@+id/weatherIcon"
-        android:layout_width="268dp"
-        android:layout_height="288dp"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="100dp"
-        android:src="@drawable/load">
-
-    </pl.droidsonroids.gif.GifImageView>
-
-    <LinearLayout
+    <ScrollView
+        android:id="@+id/scroll"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="50dp"
-        android:orientation="vertical"
-        android:layout_above="@id/cityFinder">
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:scrollbars="none">
 
-
-        <TextView
-            android:id="@+id/temperature"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:paddingStart="30dp"
-            android:text=""
-            android:textColor="#ffffff"
-            android:textSize="50sp"
-            android:textStyle="bold">
-
-        </TextView>
-
-        <TextView
-            android:id="@+id/MoreData"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/helvatica"
-            android:gravity="center"
-            android:text=""
-            android:textColor="@color/white"
-            android:textSize="30sp" />
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingBottom="32dp">
 
-        <TextView
-            android:id="@+id/weatherCondition"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:paddingStart="30sp"
-            android:text="--------------"
-            android:textAlignment="center"
-            android:textColor="#ffffff"
-            android:textSize="30sp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical">
 
-        </TextView>
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:textAlignment="center"
-            android:id="@+id/cityName"
-            android:textStyle="bold"
-            android:textSize="40sp"
-            android:text="Fetching..."
-            android:fontFamily="@font/helvatica"
-            android:paddingStart="30sp"
-            android:textColor="#ffffff">
+                    <TextView
+                        android:id="@+id/city"
+                        style="@style/Sky.Text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:drawablePadding="4dp"
+                        android:gravity="center_vertical"
+                        android:minHeight="56dp"
+                        android:text="@string/choose_city"
+                        android:textSize="20sp"
+                        app:drawableEndCompat="@drawable/expand" />
+                </FrameLayout>
 
-        </TextView>
+                <TextView
+                    android:id="@+id/unit"
+                    style="@style/Sky.Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:gravity="center_vertical|end"
+                    android:minWidth="56dp"
+                    android:minHeight="56dp"
+                    tools:text="°C" />
+            </LinearLayout>
 
-        <TextView
-            android:id="@+id/permanentTemp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:visibility="gone"
-            android:text="TextView" />
+            <TextView
+                android:id="@+id/message"
+                style="@style/Sky.Text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="8dp"
+                android:visibility="gone" />
 
-        <TextView
-            android:id="@+id/permanentType"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:visibility="gone"
-            android:text="TextView" />
+            <LinearLayout
+                android:id="@+id/content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:orientation="vertical"
+                android:visibility="gone">
 
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical">
 
-    </LinearLayout>
+                    <TextView
+                        android:id="@+id/temperature"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="sans-serif-light"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/on_sky"
+                        android:textSize="96sp"
+                        tools:text="12°" />
 
+                    <ImageView
+                        android:id="@+id/icon"
+                        android:layout_width="88dp"
+                        android:layout_height="88dp"
+                        android:importantForAccessibility="no" />
+                </LinearLayout>
 
-    <RelativeLayout
-        android:id="@+id/cityFinder"
-        android:layout_width="match_parent"
-        android:layout_height="40dp"
-        android:layout_alignParentBottom="true"
-        android:layout_centerInParent="true"
-        android:layout_marginLeft="30dp"
-        android:layout_marginRight="30dp"
-        android:layout_marginBottom="67dp"
-        android:background="@drawable/general_button_design">
+                <TextView
+                    android:id="@+id/state"
+                    style="@style/Sky.Text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="18sp"
+                    tools:text="Rain, feels like 9°" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
-            android:fontFamily="@font/helvatica"
-            android:text="Select City"
-            android:textColor="#ffffff"
-            android:textSize="26sp" />
+                <TextView
+                    android:id="@+id/wear_title"
+                    style="@style/Sky.Heading"
+                    tools:text="Wear today" />
 
-    </RelativeLayout>
+                <LinearLayout
+                    android:id="@+id/items"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
 
-    <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/goToOutfitLoggerButton"
-        android:layout_width="200dp"
-        android:layout_height="wrap_content"
-        android:layout_marginRight="10dp"
-        android:layout_marginLeft="300dp"
-        android:layout_marginTop="10dp"
-        android:background="@drawable/general_button_design"
-        android:fontFamily="@font/helvatica"
-        android:text="Outfit Logger"
-        android:textColor="@android:color/white" />
+                <TextView
+                    android:id="@+id/last_time"
+                    style="@style/Sky.Small"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="8dp" />
 
-    <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/goToAIRecommendation"
-        android:layout_width="200dp"
-        android:layout_height="wrap_content"
-        android:layout_marginRight="10dp"
-        android:layout_marginTop="10dp"
-        android:background="@drawable/general_button_design"
-        android:fontFamily="@font/helvatica"
-        android:text="AI Recommendation"
-        android:textColor="@android:color/white" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/open_diary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:minHeight="48dp"
+                    android:text="@string/open_diary"
+                    android:textColor="@color/sky_night"
+                    app:backgroundTint="@color/on_sky"
+                    app:cornerRadius="8dp" />
 
-</RelativeLayout>
+                <TextView
+                    style="@style/Sky.Heading"
+                    android:text="@string/next_hours" />
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="-24dp"
+                    android:layout_marginEnd="-24dp"
+                    android:clipToPadding="false"
+                    android:paddingHorizontal="14dp"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:id="@+id/hours"
+                        android:orientation="horizontal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </HorizontalScrollView>
+
+                <TextView
+                    style="@style/Sky.Heading"
+                    android:text="@string/this_week" />
+
+                <LinearLayout
+                    android:id="@+id/days"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <TextView
+                    style="@style/Sky.Heading"
+                    android:text="@string/details" />
+
+                <LinearLayout
+                    android:id="@+id/details"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:id="@+id/source"
+                    style="@style/Sky.Small"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:text="@string/source" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
