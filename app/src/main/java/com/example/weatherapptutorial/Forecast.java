@@ -25,7 +25,7 @@ record Forecast(Now now, List<Hour> hours, List<Day> days) {
     }
 
     /** What to ask for, so that {@link #parse} finds everything that it reads. */
-    static final String FIELDS = "&timezone=auto&forecast_days=7"
+    static final String FIELDS = "&timezone=auto"
             + "&current=temperature_2m,apparent_temperature,relative_humidity_2m,is_day,"
             + "weather_code,wind_speed_10m"
             + "&hourly=temperature_2m,apparent_temperature,precipitation_probability,"
