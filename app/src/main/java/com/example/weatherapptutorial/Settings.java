@@ -5,6 +5,7 @@ import android.content.SharedPreferences;
 
 import org.json.JSONArray;
 import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -83,6 +84,37 @@ final class Settings {
 
     String lastForecast(City city) {
         return key(city).equals(store.getString("forecast_of", "")) ? store.getString("forecast", null) : null;
+    }
+
+    /** The last trip that somebody packed for, or null. */
+    Trip trip() {
+        String saved = store.getString("trip", null);
+        try {
+            return saved == null ? null : Trip.fromJson(new JSONObject(saved));
+        } catch (JSONException e) {
+            return null;
+        }
+    }
+
+    void keepTrip(Trip trip) {
+        try {
+            store.edit().putString("trip", trip.toJson().toString()).apply();
+        } catch (JSONException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    void keepTripForecast(Trip trip, String json) {
+        store.edit().putString("trip_forecast", json).putString("trip_forecast_of", key(trip)).apply();
+    }
+
+    String lastTripForecast(Trip trip) {
+        return key(trip).equals(store.getString("trip_forecast_of", ""))
+                ? store.getString("trip_forecast", null) : null;
+    }
+
+    private static String key(Trip trip) {
+        return key(trip.city()) + "," + trip.from() + "," + trip.to();
     }
 
     private static String key(City city) {
