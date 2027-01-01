@@ -15,6 +15,12 @@ final class Sample {
     private double night = 10, noon = 16, wind = 12, uv = 4;
     private int rainFrom = 99, rainCode = 61;
     private int code = 2;
+    private LocalDate first = DAY;
+
+    Sample from(LocalDate first) {
+        this.first = first;
+        return this;
+    }
 
     Sample at(int hour) {
         this.hour = hour;
@@ -59,7 +65,7 @@ final class Sample {
     String json() {
         try {
             JSONObject current = new JSONObject()
-                    .put("time", LocalDateTime.of(DAY, java.time.LocalTime.of(hour, 15)).toString())
+                    .put("time", LocalDateTime.of(first, java.time.LocalTime.of(hour, 15)).toString())
                     .put("temperature_2m", temperature(0, hour))
                     .put("apparent_temperature", temperature(0, hour) - 1)
                     .put("relative_humidity_2m", 64)
@@ -71,7 +77,7 @@ final class Sample {
             JSONObject daily = lists("time", "temperature_2m_min", "temperature_2m_max",
                     "precipitation_probability_max", "uv_index_max", "sunrise", "sunset", "weather_code");
             for (int day = 0; day < 7; day++) {
-                LocalDate date = DAY.plusDays(day);
+                LocalDate date = first.plusDays(day);
                 int chance = day == 0 && rainFrom < 24 ? 70 : new int[]{0, 55, 15, 0, 0, 5, 40}[day];
                 for (int h = 0; h < 24; h++) {
                     add(hourly, date.atTime(h, 0).toString(), temperature(day, h),
